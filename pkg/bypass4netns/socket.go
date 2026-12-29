@@ -123,7 +123,8 @@ func (ss *socketStatus) handleSysSetsockopt(pid int, handler *notifHandler, ctx 
 
 func (ss *socketStatus) handleSysFcntl(ctx *context) {
 	ss.logger.Debug("handle fcntl")
-	fcntlCmd := ctx.req.Data.Args[1]
+	// Narrow to kernel 32-bit int cmd to match sys_fcntl(unsigned int fd, unsigned int cmd, ...).
+	fcntlCmd := uint64(uint32(ctx.req.Data.Args[1]))
 	switch fcntlCmd {
 	case unix.F_SETFD: // 0x2
 	case unix.F_SETFL: // 0x4
